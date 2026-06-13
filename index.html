@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrumento Particular de Cessão de Direitos - Embracon</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fefefe;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 15px;
+            border: 2px solid #e0e0e0;
+            position: relative;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 29px,
+                    rgba(0, 0, 0, 0.03) 29px,
+                    rgba(0, 0, 0, 0.03) 30px
+                );
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 120px;
+            font-weight: bold;
+            color: rgba(0,0,0,0.03);
+            z-index: 0;
+            font-family: 'Playfair Display', serif;
+            pointer-events: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 25px;
+            position: relative;
+        }
+
+        .logo {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            margin-bottom: 20px;
+        }
+
+        .logo > div {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .logo-image {
+            max-width: 200px;
+            height: auto;
+            border: 2px solid #2c3e50;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: block !important;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 0;
+            color: #1a1a1a;
+            letter-spacing: 1.5px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .header h2 {
+            font-size: 18px;
+            font-weight: 400;
+            margin: 15px 0 0 0;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .section {
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #2c3e50;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+
+        .party-info {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+            border-radius: 10px;
+            border: 1px solid #d0d0d0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .party-info h3 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+
+        .field {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .field label {
+            display: inline-block;
+            width: 140px;
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .field input {
+            border: none;
+            border-bottom: 2px solid #ddd;
+            padding: 8px 12px;
+            width: 350px;
+            font-family: inherit;
+            font-size: 14px;
+            background: transparent;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .field input:focus {
+            outline: none;
+            border-bottom: 2px solid #3498db;
+            background: rgba(52, 152, 219, 0.05);
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+        }
+
+        .field input:hover {
+            border-bottom: 2px solid #95a5a6;
+        }
+
+        .clause {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #d0d0d0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        .clause::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+            border-radius: 8px 0 0 8px;
+        }
+
+        .clause-number {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #2c3e50;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .clause-content {
+            text-align: justify;
+            font-size: 14px;
+            line-height: 1.9;
+            color: #1a1a1a;
+            text-indent: 20px;
+        }
+        
+        .clause-content::first-letter {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .checkbox-group {
+            margin: 15px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-group:hover {
+            background: #e8f4fd;
+            border-color: #3498db;
+        }
+
+        .checkbox-group label {
+            margin-left: 10px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            transform: scale(1.2);
+            margin-right: 5px;
+        }
+
+        .signature-area {
+            margin-top: 60px;
+            border-top: 3px solid #2c3e50;
+            padding-top: 30px;
+        }
+
+        .signature-box {
+            width: 45%;
+            display: inline-block;
+            vertical-align: top;
+            margin-right: 5%;
+            padding: 20px;
+            background: linear-gradient(to bottom, #fafbfc, #ffffff);
+            border-radius: 10px;
+            border: 1px solid #d0d0d0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            position: relative;
+        }
+        
+        .signature-box::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            right: 20px;
+            height: 1px;
+            background: repeating-linear-gradient(
+                to right,
+                transparent,
+                transparent 5px,
+                #2c3e50 5px,
+                #2c3e50 7px
+            );
+        }
+
+        .signature-line {
+            border-top: 2px solid #2c3e50;
+            margin-top: 80px;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .signature-canvas {
+            display: block;
+            margin: 20px auto 10px;
+            border: none;
+            background: transparent;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .signature-name {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-top: 5px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .signature-container {
+            position: relative;
+            min-height: 100px;
+            margin-top: 20px;
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 30px 0;
+            display: block;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(44, 62, 80, 0.3);
+        }
+
+        .btn-generate:hover {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.4);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        .form-controls {
+            position: sticky;
+            bottom: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            margin-top: 40px;
+        }
+
+        @media print {
+            .btn-generate, .form-controls {
+                display: none;
+            }
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+                padding: 20px;
+                margin: 0;
+                max-width: none;
+                background-image: 
+                    repeating-linear-gradient(
+                        0deg,
+                        transparent,
+                        transparent 29px,
+                        rgba(0, 0, 0, 0.02) 29px,
+                        rgba(0, 0, 0, 0.02) 30px
+                    );
+            }
+            .watermark {
+                display: none;
+            }
+            .party-info, .clause {
+                border: 1px solid #000 !important;
+                box-shadow: none !important;
+                background: white !important;
+            }
+            .field input {
+                border-bottom: 1px solid #000 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+            .signature-canvas {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="watermark">CONTRATO</div>
+        
+        <div class="header">
+            <div class="logo">
+                <!-- Imagem 011.jpeg -->
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <img src="011.jpeg" alt="Logo Embracon" class="logo-image" style="max-width: 250px; height: auto; border: 2px solid #2c3e50; padding: 10px; background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); border-radius: 8px;">
+                </div>
+                
+                <!-- SVG inline que funciona em PDF -->
+                <svg width="250" height="100" style="display: none;" class="logo-svg">
+                    <rect width="250" height="100" fill="#2c3e50" rx="10" />
+                    <text x="125" y="45" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="20" font-weight="bold">EMBRACON</text>
+                    <text x="125" y="70" text-anchor="middle" fill="#c2d1da" font-family="Arial, sans-serif" font-size="12">CONSÓRCIO INVESTIMENTOS</text>
+                </svg>
+            </div>
+            <h1>INSTRUMENTO PARTICULAR DE CESSÃO DE DIREITOS E OBRIGAÇÕES</h1>
+            <h2>DE COTA DE CONSÓRCIO COM ASSUNÇÃO DE DÍVIDA E TRANSFERÊNCIA DE VEÍCULO</h2>
+        </div>
+
+        <div class="section">
+            <div class="party-info">
+                <h3>CEDENTE:</h3>
+                <div class="field">
+                    <label>Nome:</label>
+                    <input type="text" id="cedente-nome">
+                </div>
+                <div class="field">
+                    <label>CPF:</label>
+                    <input type="text" id="cedente-cpf">
+                </div>
+                <div class="field">
+                    <label>RG:</label>
+                    <input type="text" id="cedente-rg">
+                </div>
+                <div class="field">
+                    <label>Endereço:</label>
+                    <input type="text" id="cedente-endereco">
+                </div>
+                <div class="field">
+                    <label>CEP:</label>
+                    <input type="text" id="cedente-cep">
+                </div>
+                <div class="field">
+                    <label>Cidade/UF:</label>
+                    <input type="text" id="cedente-cidade">
+                </div>
+                <div class="field">
+                    <label>Telefone:</label>
+                    <input type="text" id="cedente-telefone">
+                </div>
+                <div class="field">
+                    <label>E-mail:</label>
+                    <input type="email" id="cedente-email">
+                </div>
+            </div>
+
+            <div class="party-info">
+                <h3>CESSIONÁRIO:</h3>
+                <div class="field">
+                    <label>Razão Social:</label>
+                    <input type="text" id="cessionario-razao" value="EMBRACON ADMINISTRADORA DE CONSÓRCIO S/A">
+                </div>
+                <div class="field">
+                    <label>CNPJ:</label>
+                    <input type="text" id="cessionario-cnpj" value="58.113.812/0001-23">
+                </div>
+                <div class="field">
+                    <label>Endereço:</label>
+                    <input type="text" id="cessionario-endereco" value="Alameda Europa, 150 – Tamboré – Santana de Parnaíba/SP">
+                </div>
+                <div class="field">
+                    <label>CEP:</label>
+                    <input type="text" id="cessionario-cep" value="06543-325">
+                </div>
+                <div class="field">
+                    <label>Representante:</label>
+                    <input type="text" id="cessionario-representante" value="Marcio Silva Leonardo">
+                </div>
+                <div class="field">
+                    <label>CPF Representante:</label>
+                    <input type="text" id="cessionario-cpf">
+                </div>
+                <div class="field">
+                    <label>Cargo:</label>
+                    <input type="text" id="cessionario-cargo">
+                </div>
+                <div class="field">
+                    <label>Telefone:</label>
+                    <input type="text" id="cessionario-telefone">
+                </div>
+                <div class="field">
+                    <label>E-mail:</label>
+                    <input type="email" id="cessionario-email">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="clause">
+                <div class="clause-number">CLÁUSULA 1ª – DO OBJETO</div>
+                <div class="clause-content">
+                    O CEDENTE é titular da cota de consórcio nº <input type="text" id="cota-numero" style="width: 80px;">, 
+                    Grupo <input type="text" id="cota-grupo" style="width: 80px;">, administrada pela EMBRACON ADMINISTRADORA DE CONSÓRCIO S/A 
+                    (CNPJ 58.113.812/0001-23), com crédito de R$ <input type="text" id="credito-valor" style="width: 100px;"> 
+                    (<input type="text" id="credito-extenso" style="width: 200px;">). A cota foi contemplada e utilizada para aquisição do veículo abaixo:
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-number">DADOS DO VEÍCULO</div>
+                <div class="field">
+                    <label>Marca:</label>
+                    <input type="text" id="veiculo-marca">
+                </div>
+                <div class="field">
+                    <label>Modelo:</label>
+                    <input type="text" id="veiculo-modelo">
+                </div>
+                <div class="field">
+                    <label>Ano fabricação/modelo:</label>
+                    <input type="text" id="veiculo-ano-fab" style="width: 40px;"> / 
+                    <input type="text" id="veiculo-ano-mod" style="width: 40px;">
+                </div>
+                <div class="field">
+                    <label>Cor:</label>
+                    <input type="text" id="veiculo-cor">
+                </div>
+                <div class="field">
+                    <label>Placa:</label>
+                    <input type="text" id="veiculo-placa">
+                </div>
+                <div class="field">
+                    <label>RENAVAM:</label>
+                    <input type="text" id="veiculo-renavam">
+                </div>
+                <div class="field">
+                    <label>Chassi:</label>
+                    <input type="text" id="veiculo-chassi">
+                </div>
+                <div class="field">
+                    <label>Combustível:</label>
+                    <input type="text" id="veiculo-combustivel">
+                </div>
+                <div class="field">
+                    <label>Nota fiscal nº:</label>
+                    <input type="text" id="veiculo-nota" style="width: 100px;"> 
+                    Data: <input type="text" id="veiculo-data" style="width: 60px;">
+                </div>
+                <div class="field">
+                    <label>Valor da carta de crédito:</label>
+                    <input type="text" id="veiculo-valor">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="clause">
+                <div class="clause-number">CLÁUSULA 2ª – DA CESSÃO E ASSUNÇÃO</div>
+                <div class="clause-content">
+                    O CEDENTE cede e transfere ao CESSIONÁRIO todos os direitos e obrigações da cota, incluindo propriedade do veículo e parcelas pagas. 
+                    O CESSIONÁRIO assume integralmente o saldo devedor de R$ <input type="text" id="saldo-devedor" style="width: 100px;"> 
+                    (<input type="text" id="saldo-extenso" style="width: 200px;">), acrescido de encargos, taxas e ajustes futuros da administradora.
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-number">CLÁUSULA 3ª – DO PREÇO</div>
+                <div class="clause-content">
+                    O CESSIONÁRIO pagará ao CEDENTE R$ <input type="text" id="preco-valor" style="width: 100px;"> 
+                    (<input type="text" id="preco-extenso" style="width: 200px;">) pela cessão, da seguinte forma:
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="pagamento-vista">
+                        <label for="pagamento-vista">À vista via PIX/transferência na assinatura</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="pagamento-parcelado">
+                        <label for="pagamento-parcelado">
+                            Entrada de R$ <input type="text" id="entrada-valor" style="width: 80px;"> + 
+                            <input type="text" id="parcelas-qtd" style="width: 30px;"> parcelas de R$ 
+                            <input type="text" id="parcela-valor" style="width: 80px;"> (vencimento dia 
+                            <input type="text" id="vencimento-dia" style="width: 30px;">)
+                        </label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="pagamento-outro">
+                        <label for="pagamento-outro">
+                            Outra: <input type="text" id="outra-forma" style="width: 300px;">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-number">CLÁUSULA 4ª – DA TRANSFERÊNCIA DO VEÍCULO</div>
+                <div class="clause-content">
+                    O CEDENTE entregará em até <input type="text" id="prazo-entrega" style="width: 30px;"> dias: 
+                    DUT/CRV assinado, comprovante de IPVA/licenciamento quitado, chaves e documentos do veículo. 
+                    A transferência no DETRAN será de responsabilidade e custo do CESSIONÁRIO.
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-number">CLÁUSULA 5ª – DAS DECLARAÇÕES</div>
+                <div class="clause-content">
+                    O CEDENTE declara: cota em dia até parcela <input type="text" id="parcela-dia" style="width: 30px;"> 
+                    (vencida em <input type="text" id="vencimento-data" style="width: 60px;">), veículo sem multas, 
+                    restrições ou gravames não informados (exceto eventual alienação da Embracon). 
+                    O CESSIONÁRIO declara conhecer o contrato e assumir os riscos.
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-number">CLÁUSULA 6ª – DA APROVAÇÃO DA EMBRACON</div>
+                <div class="clause-content">
+                    A transferência depende de aprovação expressa da Embracon Administradora de Consórcio S/A, 
+                    nos termos da Lei 11.795/2008. As partes se comprometem a apresentar este instrumento e documentos exigidos.
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-number">CLÁUSULA 7ª – DO FORO</div>
+                <div class="clause-content">
+                    Fica eleito o foro de Santana de Parnaíba/SP para dirimir controvérsias, com renúncia a qualquer outro.
+                </div>
+            </div>
+
+            <div class="clause">
+                <div class="clause-content">
+                    E assim, assinam o presente em 2 (duas) vias de igual teor.
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Local e data:</label>
+                <input type="text" id="local-data" style="width: 300px;">, 
+                <input type="text" id="dia" style="width: 20px;"> de 
+                <input type="text" id="mes" style="width: 100px;"> de 20
+                <input type="text" id="ano" style="width: 30px;">
+            </div>
+        </div>
+
+        <div class="signature-area">
+            <div class="signature-box">
+                <div class="clause-number">CEDENTE</div>
+                <div class="field">
+                    <label>Nome:</label>
+                    <input type="text" id="cedente-assinatura-nome">
+                </div>
+                <div class="field">
+                    <label>CPF:</label>
+                    <input type="text" id="cedente-assinatura-cpf">
+                </div>
+                <div class="signature-line">Assinatura</div>
+            </div>
+
+            <div class="signature-box">
+                <div class="clause-number">CESSIONÁRIO</div>
+                <div class="field">
+                    <label>Razão Social:</label>
+                    <input type="text" id="cessionario-assinatura-razao" value="EMBRACON ADMINISTRADORA DE CONSÓRCIO S/A">
+                </div>
+                <div class="field">
+                    <label>CNPJ:</label>
+                    <input type="text" id="cessionario-assinatura-cnpj" value="58.113.812/0001-23">
+                </div>
+                <div class="field">
+                    <label>Representante:</label>
+                    <input type="text" id="cessionario-assinatura-representante" value="Marcio Silva Leonardo">
+                </div>
+                <div class="field">
+                    <label>CPF:</label>
+                    <input type="text" id="cessionario-assinatura-cpf">
+                </div>
+                <div class="signature-container">
+                    <canvas id="assinatura-agente" class="signature-canvas" width="300" height="80"></canvas>
+                    <div class="signature-name">Marcio Silva Leonardo</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="signature-area">
+            <div class="signature-box">
+                <div class="clause-number">Testemunhas:</div>
+                <div class="field">
+                    <label>Nome:</label>
+                    <input type="text" id="testemunha1-nome">
+                </div>
+                <div class="field">
+                    <label>CPF:</label>
+                    <input type="text" id="testemunha1-cpf">
+                </div>
+                <div class="signature-line">Assinatura</div>
+            </div>
+
+            <div class="signature-box">
+                <div class="clause-number" style="visibility: hidden;">Testemunha 2</div>
+                <div class="field">
+                    <label>Nome:</label>
+                    <input type="text" id="testemunha2-nome">
+                </div>
+                <div class="field">
+                    <label>CPF:</label>
+                    <input type="text" id="testemunha2-cpf">
+                </div>
+                <div class="signature-line">Assinatura</div>
+            </div>
+        </div>
+
+        <div class="form-controls">
+            <button class="btn-generate" onclick="gerarPDF()">📄 Gerar PDF</button>
+            <div style="text-align: center; margin-top: 15px;">
+                <button onclick="limparFormulario()" style="background: #e74c3c; padding: 10px 20px; border: none; border-radius: 5px; color: white; cursor: pointer; margin-right: 10px;">🗑️ Limpar</button>
+                <button onclick="preencherExemplo()" style="background: #27ae60; padding: 10px 20px; border: none; border-radius: 5px; color: white; cursor: pointer;">📋 Exemplo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para criar assinatura realista usando canvas (simulando caneta bico fino)
+        function criarAssinaturaRealista() {
+            const canvas = document.getElementById('assinatura-agente');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Configurações para simular caneta bico fino (linha mais fina e precisa)
+            ctx.strokeStyle = '#1a1a1a'; // Preto levemente suavizado
+            ctx.lineWidth = 1.2; // Linha fina como caneta bico fino
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.shadowBlur = 0.3;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+            
+            // Função auxiliar para desenhar curva suave com variação natural
+            function desenharCurva(x1, y1, x2, y2, variacao = 0.8) {
+                const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * variacao;
+                const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * variacao;
+                ctx.quadraticCurveTo(midX, midY, x2, y2);
+            }
+            
+            // Desenhar "Marcio Silva Leonardo" em estilo cursivo realista
+            ctx.beginPath();
+            
+            // M - Início com traço inicial
+            ctx.moveTo(15, 45);
+            desenharCurva(15, 45, 18, 35, 1);
+            ctx.lineTo(18, 35);
+            ctx.lineTo(25, 42);
+            ctx.lineTo(32, 35);
+            ctx.lineTo(32, 50);
+            
+            // a - Ligado ao M
+            desenharCurva(32, 50, 38, 48, 1);
+            ctx.moveTo(38, 48);
+            desenharCurva(38, 48, 42, 45, 0.5);
+            desenharCurva(42, 45, 45, 48, 0.5);
+            desenharCurva(45, 48, 45, 52, 0.5);
+            desenharCurva(45, 52, 42, 52, 0.3);
+            
+            // r - Ligado ao a
+            ctx.moveTo(45, 52);
+            desenharCurva(45, 52, 48, 48, 0.5);
+            ctx.lineTo(48, 45);
+            desenharCurva(48, 45, 52, 45, 0.3);
+            ctx.lineTo(52, 48);
+            
+            // c - Ligado ao r
+            ctx.moveTo(52, 48);
+            desenharCurva(52, 48, 56, 47, 0.4);
+            desenharCurva(56, 47, 58, 49, 0.4);
+            
+            // i - Ligado ao c
+            ctx.moveTo(58, 49);
+            ctx.lineTo(58, 44);
+            ctx.moveTo(58, 52);
+            ctx.lineTo(58, 54);
+            
+            // o - Ligado ao i
+            ctx.moveTo(58, 52);
+            desenharCurva(58, 52, 62, 50, 0.5);
+            desenharCurva(62, 50, 65, 52, 0.5);
+            desenharCurva(65, 52, 65, 55, 0.5);
+            desenharCurva(65, 55, 62, 55, 0.5);
+            desenharCurva(62, 55, 60, 53, 0.3);
+            
+            // Traço de ligação para "Silva"
+            ctx.moveTo(65, 53);
+            desenharCurva(65, 53, 75, 50, 2);
+            
+            // S - Início de "Silva"
+            ctx.moveTo(75, 50);
+            desenharCurva(75, 50, 82, 48, 1);
+            desenharCurva(82, 48, 85, 50, 0.8);
+            desenharCurva(85, 50, 82, 52, 0.8);
+            desenharCurva(82, 52, 75, 54, 1);
+            
+            // i - Ligado ao S
+            ctx.moveTo(85, 52);
+            ctx.lineTo(85, 47);
+            ctx.moveTo(85, 55);
+            ctx.lineTo(85, 57);
+            
+            // l - Ligado ao i
+            ctx.moveTo(85, 55);
+            ctx.lineTo(85, 47);
+            ctx.lineTo(88, 47);
+            
+            // v - Ligado ao l
+            ctx.moveTo(88, 47);
+            desenharCurva(88, 47, 92, 52, 1);
+            desenharCurva(92, 52, 96, 47, 1);
+            
+            // a - Ligado ao v
+            ctx.moveTo(96, 47);
+            desenharCurva(96, 47, 100, 45, 0.5);
+            desenharCurva(100, 45, 103, 48, 0.5);
+            desenharCurva(103, 48, 103, 52, 0.5);
+            desenharCurva(103, 52, 100, 52, 0.3);
+            
+            // Traço de ligação para "Leonardo"
+            ctx.moveTo(103, 50);
+            desenharCurva(103, 50, 115, 48, 2);
+            
+            // L - Início de "Leonardo"
+            ctx.moveTo(115, 48);
+            ctx.lineTo(115, 43);
+            ctx.lineTo(115, 55);
+            desenharCurva(115, 55, 120, 55, 0.5);
+            
+            // e - Ligado ao L
+            ctx.moveTo(120, 55);
+            desenharCurva(120, 55, 123, 53, 0.4);
+            desenharCurva(123, 53, 125, 55, 0.4);
+            ctx.moveTo(123, 53);
+            ctx.lineTo(125, 53);
+            
+            // o - Ligado ao e
+            ctx.moveTo(125, 55);
+            desenharCurva(125, 55, 129, 53, 0.5);
+            desenharCurva(129, 53, 132, 55, 0.5);
+            desenharCurva(132, 55, 132, 58, 0.5);
+            desenharCurva(132, 58, 129, 58, 0.5);
+            desenharCurva(129, 58, 127, 56, 0.3);
+            
+            // n - Ligado ao o
+            ctx.moveTo(132, 56);
+            ctx.lineTo(132, 51);
+            desenharCurva(132, 51, 136, 55, 0.8);
+            ctx.lineTo(136, 58);
+            
+            // a - Ligado ao n
+            ctx.moveTo(136, 58);
+            desenharCurva(136, 58, 140, 56, 0.5);
+            desenharCurva(140, 56, 143, 58, 0.5);
+            desenharCurva(143, 58, 143, 61, 0.5);
+            desenharCurva(143, 61, 140, 61, 0.3);
+            
+            // r - Ligado ao a
+            ctx.moveTo(143, 59);
+            ctx.lineTo(143, 56);
+            desenharCurva(143, 56, 146, 56, 0.3);
+            ctx.lineTo(146, 58);
+            
+            // d - Ligado ao r
+            ctx.moveTo(146, 58);
+            ctx.lineTo(146, 54);
+            desenharCurva(146, 54, 150, 56, 0.8);
+            desenharCurva(150, 56, 150, 60, 0.8);
+            desenharCurva(150, 60, 147, 61, 0.5);
+            
+            // o - Final
+            ctx.moveTo(150, 60);
+            desenharCurva(150, 60, 154, 58, 0.5);
+            desenharCurva(154, 58, 157, 60, 0.5);
+            desenharCurva(157, 60, 157, 63, 0.5);
+            desenharCurva(157, 63, 154, 63, 0.5);
+            desenharCurva(154, 63, 152, 61, 0.3);
+            
+            // Traço final decorativo (raspadinha característica)
+            ctx.moveTo(157, 61);
+            desenharCurva(157, 61, 162, 59, 1);
+            ctx.moveTo(160, 60);
+            desenharCurva(160, 60, 163, 62, 0.5);
+            
+            ctx.stroke();
+            
+            // Adicionar pequenos detalhes de pressão variável (simular caneta)
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            // Adicionar pequenos pontos de pressão em algumas letras
+            const pontosPressao = [
+                {x: 25, y: 42}, {x: 42, y: 52}, {x: 62, y: 53},
+                {x: 82, y: 50}, {x: 100, y: 52}, {x: 129, y: 56},
+                {x: 140, y: 61}, {x: 154, y: 61}
+            ];
+            
+            pontosPressao.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 0.5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+        
+        function formatarMoeda(input) {
+            input.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                value = (value/100).toFixed(2) + '';
+                value = value.replace(".", ",");
+                value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                e.target.value = 'R$ ' + value;
+            });
+        }
+
+        const camposMoeda = [
+            'credito-valor', 'veiculo-valor', 'saldo-devedor', 'preco-valor',
+            'entrada-valor', 'parcela-valor'
+        ];
+
+        camposMoeda.forEach(id => {
+            const input = document.getElementById(id);
+            if (input) {
+                formatarMoeda(input);
+            }
+        });
+
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                        if (cb !== this) cb.checked = false;
+                    });
+                }
+            });
+        });
+
+        function limparFormulario() {
+            if (confirm('Tem certeza que deseja limpar todos os campos?')) {
+                document.querySelectorAll('input').forEach(input => {
+                    if (input.type !== 'checkbox') {
+                        input.value = '';
+                    } else {
+                        input.checked = false;
+                    }
+                });
+                
+                document.getElementById('cessionario-razao').value = 'EMBRACON ADMINISTRADORA DE CONSÓRCIO S/A';
+                document.getElementById('cessionario-cnpj').value = '58.113.812/0001-23';
+                document.getElementById('cessionario-endereco').value = 'Alameda Europa, 150 – Tamboré – Santana de Parnaíba/SP';
+                document.getElementById('cessionario-cep').value = '06543-325';
+                document.getElementById('cessionario-representante').value = 'Marcio Silva Leonardo';
+                document.getElementById('cessionario-assinatura-razao').value = 'EMBRACON ADMINISTRADORA DE CONSÓRCIO S/A';
+                document.getElementById('cessionario-assinatura-cnpj').value = '58.113.812/0001-23';
+                document.getElementById('cessionario-assinatura-representante').value = 'Marcio Silva Leonardo';
+                
+                alert('Formulário limpo com sucesso!');
+            }
+        }
+
+        function preencherExemplo() {
+            if (confirm('Deseja preencher com dados de exemplo?')) {
+                // Dados do Cedente
+                document.getElementById('cedente-nome').value = 'João Silva Santos';
+                document.getElementById('cedente-cpf').value = '123.456.789-00';
+                document.getElementById('cedente-rg').value = '12.345.678-9';
+                document.getElementById('cedente-endereco').value = 'Rua das Flores, 123';
+                document.getElementById('cedente-cep').value = '01234-567';
+                document.getElementById('cedente-cidade').value = 'São Paulo/SP';
+                document.getElementById('cedente-telefone').value = '(11) 99999-9999';
+                document.getElementById('cedente-email').value = 'joao.silva@email.com';
+
+                // Dados da Cota
+                document.getElementById('cota-numero').value = '12345';
+                document.getElementById('cota-grupo').value = 'A123';
+                document.getElementById('credito-valor').value = 'R$ 50.000,00';
+                document.getElementById('credito-extenso').value = 'cinquenta mil reais';
+
+                // Dados do Veículo
+                document.getElementById('veiculo-marca').value = 'Volkswagen';
+                document.getElementById('veiculo-modelo').value = 'Golf';
+                document.getElementById('veiculo-ano-fab').value = '2023';
+                document.getElementById('veiculo-ano-mod').value = '2024';
+                document.getElementById('veiculo-cor').value = 'Preto';
+                document.getElementById('veiculo-placa').value = 'ABC1D23';
+                document.getElementById('veiculo-renavam').value = '12345678901';
+                document.getElementById('veiculo-chassi').value = '9BWZZZ377VT004321';
+                document.getElementById('veiculo-combustivel').value = 'Flex';
+                document.getElementById('veiculo-nota').value = '123456';
+                document.getElementById('veiculo-data').value = '15/01/2024';
+                document.getElementById('veiculo-valor').value = 'R$ 55.000,00';
+
+                // Cláusulas
+                document.getElementById('saldo-devedor').value = 'R$ 25.000,00';
+                document.getElementById('saldo-extenso').value = 'vinte e cinco mil reais';
+                document.getElementById('preco-valor').value = 'R$ 30.000,00';
+                document.getElementById('preco-extenso').value = 'trinta mil reais';
+                document.getElementById('entrada-valor').value = 'R$ 10.000,00';
+                document.getElementById('parcelas-qtd').value = '10';
+                document.getElementById('parcela-valor').value = 'R$ 2.000,00';
+                document.getElementById('vencimento-dia').value = '15';
+                document.getElementById('prazo-entrega').value = '5';
+                document.getElementById('parcela-dia').value = '24';
+                document.getElementById('vencimento-data').value = '10/02/2024';
+
+                // Data e Local
+                document.getElementById('local-data').value = 'São Paulo';
+                document.getElementById('dia').value = '03';
+                document.getElementById('mes').value = 'Fevereiro';
+                document.getElementById('ano').value = '24';
+
+                // Assinaturas
+                document.getElementById('cedente-assinatura-nome').value = 'João Silva Santos';
+                document.getElementById('cedente-assinatura-cpf').value = '123.456.789-00';
+                document.getElementById('cessionario-assinatura-representante').value = 'Marcio Silva Leonardo';
+                document.getElementById('cessionario-assinatura-cpf').value = '987.654.321-00';
+                document.getElementById('testemunha1-nome').value = 'Pedro Almeida';
+                document.getElementById('testemunha1-cpf').value = '111.222.333-44';
+                document.getElementById('testemunha2-nome').value = 'Ana Costa';
+                document.getElementById('testemunha2-cpf').value = '555.666.777-88';
+
+                // Selecionar forma de pagamento
+                document.getElementById('pagamento-parcelado').checked = true;
+
+                alert('Dados de exemplo preenchidos! Revise e ajuste conforme necessário.');
+            }
+        }
+
+        // Gerar PDF profissional com html2pdf.js
+        function gerarPDF() {
+            // Primeiro salva os dados atuais
+            salvarDados();
+            
+            // Garantir que a assinatura está desenhada
+            criarAssinaturaRealista();
+            
+            // Obtém o nome do cliente para nomear o arquivo
+            const nomeCliente = document.getElementById('cedente-nome').value || 'Contrato';
+            const nomeArquivo = 'Contrato_Cessao_' + nomeCliente.replace(/[^a-zA-Z0-9]/g, '_') + '.pdf';
+            
+            // Ocultar controles antes de gerar PDF
+            const formControls = document.querySelector('.form-controls');
+            if (formControls) {
+                formControls.style.display = 'none';
+            }
+            
+            // Configurações do PDF
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: [15, 15, 15, 15],
+                filename: nomeArquivo,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true,
+                    logging: false
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait',
+                    compress: true
+                },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+            
+            // Mostrar loading
+            const btnGenerate = document.querySelector('.btn-generate');
+            const textoOriginal = btnGenerate ? btnGenerate.textContent : '';
+            if (btnGenerate) {
+                btnGenerate.disabled = true;
+                btnGenerate.textContent = '⏳ Gerando PDF...';
+            }
+            
+            // Gerar PDF
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restaurar controles
+                if (formControls) {
+                    formControls.style.display = 'block';
+                }
+                if (btnGenerate) {
+                    btnGenerate.disabled = false;
+                    btnGenerate.textContent = textoOriginal;
+                }
+                
+                // Redirecionar após sucesso
+                setTimeout(function() {
+                    window.location.href = 'contratos-embracon.html?cliente=' + encodeURIComponent(nomeCliente);
+                }, 500);
+            }).catch((error) => {
+                console.error('Erro ao gerar PDF:', error);
+                alert('Erro ao gerar PDF. Tente novamente.');
+                if (formControls) {
+                    formControls.style.display = 'block';
+                }
+                if (btnGenerate) {
+                    btnGenerate.disabled = false;
+                    btnGenerate.textContent = textoOriginal;
+                }
+            });
+        }
+
+        // Auto-salvamento local
+        function salvarDados() {
+            const dados = {};
+            document.querySelectorAll('input').forEach(input => {
+                dados[input.id] = input.type === 'checkbox' ? input.checked : input.value;
+            });
+            localStorage.setItem('contratoEmbracon', JSON.stringify(dados));
+        }
+
+        function carregarDados() {
+            const dados = localStorage.getItem('contratoEmbracon');
+            if (dados) {
+                const parsed = JSON.parse(dados);
+                document.querySelectorAll('input').forEach(input => {
+                    if (parsed[input.id] !== undefined) {
+                        if (input.type === 'checkbox') {
+                            input.checked = parsed[input.id];
+                        } else {
+                            input.value = parsed[input.id];
+                        }
+                    }
+                });
+            }
+        }
+
+        // Salvar automaticamente a cada 30 segundos
+        setInterval(salvarDados, 30000);
+
+        // Carregar dados salvos ao iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarDados();
+            
+            // Criar assinatura ao carregar a página
+            setTimeout(() => {
+                criarAssinaturaRealista();
+            }, 500);
+            
+            // Recriar assinatura quando o canvas for visível novamente
+            const observer = new MutationObserver(() => {
+                criarAssinaturaRealista();
+            });
+            
+            const container = document.querySelector('.container');
+            if (container) {
+                observer.observe(container, { childList: true, subtree: true });
+            }
+            
+            // Salvar ao sair da página
+            window.addEventListener('beforeunload', salvarDados);
+            
+            // Salvar ao alterar campos
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', salvarDados);
+            });
+        });
+    </script>
+</body>
+</html>
